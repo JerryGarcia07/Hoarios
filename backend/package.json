@@ -1,0 +1,26 @@
+{
+  "name": "@ppm/backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/bootstrap/server.js",
+  "scripts": {
+    "dev": "tsx watch src/bootstrap/server.ts",
+    "build": "tsc",
+    "start": "node dist/bootstrap/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15"
+  }
+}

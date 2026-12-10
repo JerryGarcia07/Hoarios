@@ -1,0 +1,33 @@
+{
+  "name": "personal-productivity-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gestor personal de productividad: tareas, objetivos y planificación semanal.",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev -w @ppm/frontend",
+    "dev:backend": "npm run dev -w @ppm/backend",
+    "build": "npm run build --workspaces --if-present",
+    "start:backend": "npm run start -w @ppm/backend",
+    "preview:frontend": "npm run preview -w @ppm/frontend",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

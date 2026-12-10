@@ -14,7 +14,7 @@ Cada decisión pendiente tiene un identificador `P-xx` usado en el resto de la d
 
 - **Contexto:** el proyecto requiere frontend, backend y base de datos relacional.
 - **Decisión:** React + TypeScript, Node.js + Express + TypeScript y PostgreSQL.
-- **Consecuencias:** el código de aplicación se implementará con estas tecnologías. Las bibliotecas complementarias no están aprobadas (P-08).
+- **Consecuencias:** el código de aplicación se implementará con estas tecnologías. Las herramientas complementarias del entorno están aprobadas parcialmente en A-13; el resto sigue condicionado a P-08 y a las decisiones indicadas.
 - **Alternativas descartadas:** no se registran; el stack fue definido en el encargo.
 
 ### A-02 — Monolito modular
@@ -103,6 +103,26 @@ Cada decisión pendiente tiene un identificador `P-xx` usado en el resto de la d
 - **Consecuencias:** las decisiones pendientes bloquean las fases que las necesitan.
 - **Alternativas descartadas:** desarrollo continuo sin puertas de aprobación, descartado por el usuario.
 
+### A-13 — Herramientas del entorno de desarrollo
+
+- **Contexto:** P-08 exige una lista cerrada de dependencias antes de instalar cualquiera. Se propuso un núcleo mínimo y estable, aprobado el 10 de diciembre de 2026.
+- **Decisión aprobada (núcleo de P-08):**
+  - Node.js LTS y npm con workspaces como gestor de paquetes y organización de dependencias.
+  - TypeScript en modo estricto.
+  - Vite, `@vitejs/plugin-react`, React, React DOM y React Router.
+  - CSS Modules y CSS global, sin framework de UI.
+  - Express 5, `tsx` y `tsc`.
+  - Zod y `dotenv`.
+  - `pg` (node-postgres) y `node-pg-migrate`.
+  - `pino`.
+  - ESLint con flat config, `typescript-eslint`, plugins de React y Prettier.
+  - Vitest, Testing Library (`react`, `user-event`, `jest-dom`), Supertest y cobertura v8.
+  - PostgreSQL, Docker Compose y `psql`.
+- **Enfoques aprobados:** sin ORM, con SQL explícito mediante `pg`; sin framework de UI ni biblioteca de estado global; Docker Compose para PostgreSQL local; npm workspaces para `frontend/` y `backend/`.
+- **Consecuencias:** la Fase 2 puede comenzar con este núcleo. Añadir cualquier dependencia fuera de esta lista requiere aprobación explícita. Las categorías ligadas a P-01, P-02, P-06, P-07, P-09, P-12, P-13, P-14, P-15 y P-16 siguen pendientes y se resolverán antes de la fase que las necesite.
+- **Pendiente dentro de P-08:** mecanismo de sesión y hash (P-01), recuperación (P-02), biblioteca de fechas y zonas (P-06), estados y prioridades (P-07), accesibilidad (P-09), recurrencias (P-12), umbrales (P-13), fórmulas (P-14), respaldo (P-15) y Playwright según matriz de navegadores (P-16).
+- **Alternativas descartadas:** pnpm y Yarn como gestor; ORM completo (Prisma, TypeORM, Sequelize, Drizzle); biblioteca de componentes UI, Tailwind, estado global, TanStack Query y React Hook Form; Jest; Husky, lint-staged y commitlint; interfaz gráfica de base de datos. Se descartan por el momento por no ser necesarias para el MVP.
+
 ## 3. Registro de las 14 decisiones iniciales
 
 La lista inicial de 14 temas se conserva para trazabilidad. Algunos quedaron resueltos por decisiones posteriores; otros siguen abiertos.
@@ -117,14 +137,14 @@ La lista inicial de 14 temas se conserva para trazabilidad. Algunos quedaron res
 | 6 | Relación objetivos ↔ tareas | Pendiente | P-05 |
 | 7 | Zona horaria y tipo de fechas | Parcial: semana fija de lunes a domingo; fechas y zonas pendientes | P-06 |
 | 8 | Niveles de prioridad y catálogos de estados | Pendiente | P-07 |
-| 9 | Bibliotecas y herramientas | Pendiente | P-08 |
+| 9 | Bibliotecas y herramientas | Parcial: núcleo del entorno aprobado; extensiones pendientes | A-13, P-08 |
 | 10 | Idioma de interfaz | Resuelta | A-06 |
 | 11 | Estándar de accesibilidad | Pendiente | P-09 |
 | 12 | Política de borrado | Pendiente | P-10 |
 | 13 | Notificaciones | Resuelta: excluidas | A-09 |
 | 14 | Rol administrador | Pendiente | P-11 |
 
-**Conciliación:** de las 14 iniciales, 3 están resueltas, 2 están parcialmente resueltas y 9 siguen abiertas. Las 2 parciales (P-03 y P-06) y las 9 abiertas suman 11; a ellas se añaden 5 pendientes derivadas del análisis (P-12, P-13, P-14, P-15 y P-16), por lo que el registro vigente contiene 16 decisiones pendientes.
+**Conciliación:** de las 14 iniciales, 3 están resueltas (A-06, A-09, A-11), 3 están parcialmente resueltas (P-03, P-06 y P-08 con su núcleo en A-13) y 8 siguen abiertas. Las 3 parciales y las 8 abiertas suman 11; a ellas se añaden 5 pendientes derivadas del análisis (P-12, P-13, P-14, P-15 y P-16), por lo que el registro vigente contiene 16 decisiones pendientes, de las cuales P-08 está parcialmente aprobada.
 
 ## 4. Decisiones pendientes vigentes
 
@@ -218,17 +238,20 @@ La lista inicial de 14 temas se conserva para trazabilidad. Algunos quedaron res
 ### P-08 — Bibliotecas y herramientas complementarias
 
 - **Contexto:** el stack solo fija React, TypeScript, Express y PostgreSQL.
-- **Aspectos abiertos:**
-  - estilos y componentes de interfaz;
-  - navegación en el frontend;
-  - estado y formularios;
-  - validación;
-  - pruebas;
-  - migraciones;
-  - fechas y zonas horarias;
-  - manejo de sesiones, si aplica.
+- **Estado:** parcialmente resuelta. El núcleo del entorno de desarrollo quedó aprobado en A-13 (10 de diciembre de 2026). Las categorías dependientes de otras decisiones siguen abiertas.
+- **Aprobado en A-13:** Node.js LTS, npm workspaces, TypeScript estricto, Vite, React, React Router, CSS Modules, Express 5, `tsx`, `tsc`, Zod, `dotenv`, `pg`, `node-pg-migrate`, `pino`, ESLint, Prettier, Vitest, Testing Library, Supertest, PostgreSQL, Docker Compose y `psql`, con los enfoques sin ORM y sin framework de UI ni estado global.
+- **Aspectos todavía abiertos:**
+  - estilos y componentes de interfaz: aprobado el enfoque sin framework de UI; catálogo de componentes compartidos a definir;
+  - navegación en el frontend: React Router aprobado;
+  - estado y formularios: aprobado el enfoque sin estado global ni React Hook Form;
+  - validación: Zod aprobado;
+  - pruebas: Vitest, Testing Library y Supertest aprobados; Playwright pendiente de P-16;
+  - migraciones: `node-pg-migrate` aprobado;
+  - fechas y zonas horarias: pendiente de P-06;
+  - manejo de sesiones: pendiente de P-01 y P-02;
+  - accesibilidad: pendiente de P-09.
 - **Impacto:** cada dependencia afecta a mantenibilidad, seguridad, tamaño y curva de aprendizaje.
-- **Se necesita decidir:** lista cerrada de dependencias antes de instalar cualquiera.
+- **Se necesita decidir:** completar la lista cerrada con las dependencias que dependen de P-01, P-02 y P-06 antes de la fase que las requiera. Añadir una dependencia fuera de A-13 exige aprobación explícita.
 - **Requisitos afectados:** RNF-047, RNF-053, RNF-062; Fase 1 — Diseño técnico.
 
 ### P-09 — Estándar de accesibilidad
@@ -343,7 +366,7 @@ La lista inicial de 14 temas se conserva para trazabilidad. Algunos quedaron res
 | Recuperación incompleta | P-02 | Usuarios bloqueados sin salida. |
 | Métricas contradictorias | P-05, P-14 | Dashboard y estadísticas inconsistentes. |
 | Cumplimiento y progreso inconsistentes | P-14 | Resultados del cierre diario mal utilizados. |
-| Dependencias no aprobadas | P-08 | Deuda técnica y cambios de alcance. |
+| Dependencias no aprobadas | P-08 | Deuda técnica y cambios de alcance. Núcleo aprobado en A-13; extensión pendiente. |
 | Borrado destructivo | P-10 | Pérdida de datos e integridad. |
 | Criterios de accesibilidad tardíos | P-09 | Retrabajo en toda la interfaz. |
 | Disponibilidad y recuperación no definidas | P-15 | Cierre del MVP sin garantías de respaldo. |
